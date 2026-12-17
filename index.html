@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crossbill Wallet: XBT on your own StartOS server</title>
-<meta name="description" content="Crossbill is a watch-only wallet for Bitcoin (XBT) on the BLAKE2b chain that runs on your own StartOS server and has every send signed on a Krux.">
+<meta name="description" content="Crossbill is a watch-only wallet for Bitcoin (XBT) on the BLAKE2b chain that runs on your own StartOS server and has every send signed on a Krux. It pairs with your own Lightning Fork, BasicSwap and Crossbill Mining Dashboard.">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://crossbillwallet.com/">
@@ -32,6 +32,7 @@
       <ul class="nav">
         <li><a href="#how">How it works</a></li>
         <li><a href="#install">Install</a></li>
+        <li><a href="#addons">Add-ons</a></li>
         <li><a href="#compare">StartOS or iPhone</a></li>
         <li><a href="#help">Help</a></li>
       </ul>
@@ -47,6 +48,7 @@
       <h1 id="hero-title">Crossbill Wallet</h1>
       <p class="lede">A wallet for Bitcoin (XBT) on the BLAKE2b chain that runs on your own StartOS server, holds no seed words, and has every send signed on your Krux.</p>
       <p class="fine">The BLAKE2b chain is the one that changed Bitcoin's proof of work to BLAKE2b and signs with the unified opt-in signature hash (<code>0x21</code>). Crossbill is open source under Apache 2.0 and not audited. There is also an iPhone app with the same screens.</p>
+      <p class="fine">Optional add-ons, each paired with a service you run yourself: Lightning through Lightning Fork, Swap on DEX through BasicSwap, and a Mining tab through the Crossbill Mining Dashboard. This page describes Crossbill 0.8.0.</p>
       <p class="buttons">
         <a class="btn btn-primary" href="#install">Install on StartOS</a>
         <a class="btn" href="https://github.com/crossbill-wallet/crossbill">Source on GitHub</a>
@@ -62,9 +64,9 @@
     <p>You open Crossbill in a browser on a computer or a phone. Crossbill runs on your StartOS server and uses your own Bitcoin Knots node: wallets live in the node's <code>cormorant</code> watch-only wallet, the same one the iPhone app and desktop Shrike use, so an existing wallet opens with no rescan. The server never holds seed words. Every send goes to your Krux to be signed, by QR code or microSD.</p>
 
     <figure class="diagram">
-      <svg viewBox="0 0 480 412" role="img" aria-labelledby="d1-title d1-desc">
+      <svg viewBox="0 0 520 492" role="img" aria-labelledby="d1-title d1-desc">
         <title id="d1-title">How Crossbill on StartOS fits together</title>
-        <desc id="d1-desc">Your browser, on a computer or phone, connects to Crossbill on your StartOS server. Crossbill uses your Bitcoin Knots node on the BLAKE2b chain. Lightning Fork is optional and sits beside the node. Your Krux signs every send, passing codes to and from the browser by QR code or microSD.</desc>
+        <desc id="d1-desc">Your browser, on a computer or phone, connects to Crossbill on your StartOS server. Crossbill uses your Bitcoin Knots node on the BLAKE2b chain. Three services are optional: Lightning Fork, BasicSwap, which Crossbill reaches through Tor, and the Crossbill Mining Dashboard. Your Krux signs every send, passing codes to and from the browser by QR code or microSD.</desc>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" class="d-arrowhead"/>
@@ -72,50 +74,63 @@
         </defs>
 
         <!-- Krux -->
-        <rect class="d-box d-accent" x="10" y="10" width="180" height="72" rx="8"/>
-        <text class="d-strong" x="100" y="42" text-anchor="middle">Krux</text>
-        <text class="d-small" x="100" y="64" text-anchor="middle">signs every send</text>
+        <rect class="d-box d-accent" x="10" y="10" width="190" height="72" rx="8"/>
+        <text class="d-strong" x="105" y="42" text-anchor="middle">Krux</text>
+        <text class="d-small" x="105" y="64" text-anchor="middle">signs every send</text>
 
         <!-- Browser -->
-        <rect class="d-box" x="270" y="10" width="200" height="72" rx="8"/>
-        <text class="d-strong" x="370" y="42" text-anchor="middle">Your browser</text>
-        <text class="d-small" x="370" y="64" text-anchor="middle">computer or phone</text>
+        <rect class="d-box" x="290" y="10" width="220" height="72" rx="8"/>
+        <text class="d-strong" x="400" y="42" text-anchor="middle">Your browser</text>
+        <text class="d-small" x="400" y="64" text-anchor="middle">computer or phone</text>
 
         <!-- Krux to browser -->
-        <line class="d-line" x1="194" y1="46" x2="266" y2="46" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-        <text class="d-label" x="230" y="34" text-anchor="middle">QR or</text>
-        <text class="d-label" x="230" y="68" text-anchor="middle">microSD</text>
+        <line class="d-line" x1="204" y1="46" x2="286" y2="46" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <text class="d-label" x="245" y="34" text-anchor="middle">QR or</text>
+        <text class="d-label" x="245" y="68" text-anchor="middle">microSD</text>
 
         <!-- Server group -->
-        <rect class="d-group" x="4" y="126" width="472" height="280" rx="10"/>
+        <rect class="d-group" x="4" y="126" width="512" height="360" rx="10"/>
         <text class="d-label" x="18" y="150">Your StartOS server</text>
 
         <!-- Browser to Crossbill -->
-        <line class="d-line" x1="370" y1="84" x2="370" y2="166" marker-end="url(#arrow)"/>
-        <text class="d-label" x="380" y="112">https://</text>
+        <line class="d-line" x1="400" y1="84" x2="400" y2="166" marker-end="url(#arrow)"/>
+        <text class="d-label" x="410" y="112">https://</text>
 
         <!-- Crossbill -->
-        <rect class="d-box d-accent" x="250" y="170" width="220" height="80" rx="8"/>
-        <text class="d-strong" x="360" y="202" text-anchor="middle">Crossbill</text>
-        <text class="d-small" x="360" y="226" text-anchor="middle">watch-only, no seed words</text>
+        <rect class="d-box d-accent" x="290" y="170" width="220" height="80" rx="8"/>
+        <text class="d-strong" x="400" y="202" text-anchor="middle">Crossbill</text>
+        <text class="d-small" x="400" y="226" text-anchor="middle">watch-only, no seed words</text>
 
         <!-- Crossbill to Knots -->
-        <line class="d-line" x1="360" y1="252" x2="360" y2="314" marker-end="url(#arrow)"/>
+        <line class="d-line" x1="400" y1="252" x2="400" y2="366" marker-end="url(#arrow)"/>
 
         <!-- Knots -->
-        <rect class="d-box" x="250" y="318" width="220" height="76" rx="8"/>
-        <text class="d-strong" x="360" y="348" text-anchor="middle">Bitcoin Knots</text>
-        <text class="d-small" x="360" y="372" text-anchor="middle">BLAKE2b chain, cormorant</text>
+        <rect class="d-box" x="290" y="370" width="220" height="96" rx="8"/>
+        <text class="d-strong" x="400" y="410" text-anchor="middle">Bitcoin Knots</text>
+        <text class="d-small" x="400" y="434" text-anchor="middle">BLAKE2b chain, cormorant</text>
 
-        <!-- Crossbill to Lightning Fork, optional -->
-        <path class="d-line d-dashed" d="M248 210 H110 V314" marker-end="url(#arrow)"/>
+        <!-- Crossbill to the optional services -->
+        <path class="d-line d-dashed" d="M288 210 H234" marker-end="url(#arrow)"/>
+        <path class="d-line d-dashed" d="M260 210 V310 H234" marker-end="url(#arrow)"/>
+        <path class="d-line d-dashed" d="M260 310 V418 H234" marker-end="url(#arrow)"/>
 
         <!-- Lightning Fork -->
-        <rect class="d-box d-dashed" x="16" y="318" width="190" height="76" rx="8"/>
-        <text class="d-strong" x="111" y="348" text-anchor="middle">Lightning Fork</text>
-        <text class="d-small" x="111" y="372" text-anchor="middle">optional</text>
+        <rect class="d-box d-dashed" x="16" y="172" width="214" height="76" rx="8"/>
+        <text class="d-strong" x="123" y="204" text-anchor="middle">Lightning Fork</text>
+        <text class="d-small" x="123" y="228" text-anchor="middle">optional</text>
+
+        <!-- BasicSwap -->
+        <rect class="d-box d-dashed" x="16" y="272" width="214" height="76" rx="8"/>
+        <text class="d-strong" x="123" y="304" text-anchor="middle">BasicSwap</text>
+        <text class="d-small" x="123" y="328" text-anchor="middle">optional, through Tor</text>
+
+        <!-- Crossbill Mining Dashboard -->
+        <rect class="d-box d-dashed" x="16" y="370" width="214" height="96" rx="8"/>
+        <text class="d-strong" x="123" y="400" text-anchor="middle">Crossbill Mining</text>
+        <text class="d-strong" x="123" y="424" text-anchor="middle">Dashboard</text>
+        <text class="d-small" x="123" y="448" text-anchor="middle">optional</text>
       </svg>
-      <figcaption>Solid lines are required. The dashed line is optional: Crossbill reaches Lightning Fork through StartOS when it runs on the same server.</figcaption>
+      <figcaption>Solid lines are required. Dashed lines are optional. Crossbill reaches Lightning Fork and the Crossbill Mining Dashboard through StartOS when they run on the same server. It reaches BasicSwap only at its Tor address, so Swap on DEX needs Tor installed on the server.</figcaption>
     </figure>
   </div>
 </section>
@@ -124,30 +139,38 @@
   <div class="wrap">
     <h2 id="need-title">What you need</h2>
     <ul class="checklist">
-      <li><strong>StartOS 0.4.0 or later.</strong></li>
-      <li><strong>Bitcoin Knots on the BLAKE2b chain,</strong> installed from this registry:
+      <li><strong>StartOS 0.4.0 or later.</strong> 0.4.3 is recommended.</li>
+      <li><strong>Bitcoin Knots 29.4.1 or later, on the BLAKE2b chain,</strong> installed from this registry:
         <div class="copy-box"><code id="reg-knots">https://start9.mempool.guide</code><button type="button" class="copy" data-copy="reg-knots" hidden>Copy</button></div>
-        Crossbill refuses a node on another chain.</li>
+        Not the pre-RDTS Knots flavor and not Bitcoin Core: those follow the SHA-256 chain, and StartOS can't check the flavor for Crossbill. On the wrong chain Crossbill still connects, but it shows <strong>Not replay protected</strong> and refuses to send from a Krux.</li>
       <li><strong>A Krux with Paperclip's firmware.</strong> Paperclip's <a href="https://shop.paperclip-xbt.xyz/product/k210-krux-hardware-wallet/">K210 Krux Hardware Wallet</a> with <a href="https://github.com/connorslab/krux-blake2b">Paperclip's BLAKE2b firmware</a>. Standard Krux firmware refuses unified signatures.</li>
-      <li><strong>Optional: <a href="https://github.com/paulscode/lightning-fork">Lightning Fork</a>,</strong> for Lightning balances, activity, invoices and payments.</li>
+      <li><strong>Optional:</strong> Lightning Fork, BasicSwap or the Crossbill Mining Dashboard. Each has a short guide under <a href="#addons">Add-ons</a>, with what it needs.</li>
     </ul>
   </div>
 </section>
 
 <section id="install" aria-labelledby="install-title">
   <div class="wrap">
-    <h2 id="install-title">Install in six steps</h2>
+    <h2 id="install-title">Install in eight steps</h2>
     <ol class="steps">
       <li>
-        <h3>Add the Finchly6819 registry</h3>
-        <div class="step-with-icon">
-          <div>
-            <p>In StartOS, open the <strong>Marketplace</strong>, click the registry name at the top left, then <strong>+ Add</strong>, and enter:</p>
-            <div class="copy-box"><code id="reg-crossbill">https://start9.crossbillwallet.com</code><button type="button" class="copy" data-copy="reg-crossbill" hidden>Copy</button></div>
-            <p>You need this public key to authorize the first download of Crossbill from this registry. It is the key Crossbill's packages are signed with:</p>
-            <div class="copy-box"><code class="key" id="key-crossbill">-----BEGIN PUBLIC KEY-----
+        <h3>Install Bitcoin Knots first</h3>
+        <p>Install Bitcoin Knots from the registry above and start it. Crossbill needs it running, with its health check passing.</p>
+      </li>
+      <li>
+        <h3>Trust the signing key</h3>
+        <p>In StartOS, open <strong>System</strong>, go to the trusted keys section, and add this public key. It is the key Crossbill's packages are signed with, and StartOS needs it before the first download of Crossbill from this registry.</p>
+        <div class="copy-box"><code class="key" id="key-crossbill">-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
 -----END PUBLIC KEY-----</code><button type="button" class="copy" data-copy="key-crossbill" hidden>Copy</button></div>
+      </li>
+      <li>
+        <h3>Add the registry</h3>
+        <div class="step-with-icon">
+          <div>
+            <p>Open <strong>System</strong>, then <strong>Registries</strong>, choose <strong>+ Add Registry</strong>, and enter:</p>
+            <div class="copy-box"><code id="reg-crossbill">https://start9.crossbillwallet.com</code><button type="button" class="copy" data-copy="reg-crossbill" hidden>Copy</button></div>
+            <p>The address says crossbillwallet. In StartOS the registry is named <strong>Finchly6819</strong>.</p>
           </div>
           <figure class="reg-icon">
             <img src="registry-icon.png" width="64" height="64" alt="">
@@ -157,7 +180,7 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
       </li>
       <li>
         <h3>Install Crossbill</h3>
-        <p>Switch to the <strong>Finchly6819</strong> registry and install <strong>Crossbill</strong>.</p>
+        <p>Open the <strong>Marketplace</strong>, switch to the <strong>Finchly6819</strong> registry, and install <strong>Crossbill</strong>.</p>
       </li>
       <li>
         <h3>Run the setup tasks</h3>
@@ -169,14 +192,14 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
       </li>
       <li>
         <h3>Add your Krux wallet</h3>
-        <p>On the Krux, show its key's QR code. In Crossbill, choose <strong>Scan the Krux's key</strong> and hold the code up to the camera. Or save the key to microSD and choose <strong>Open the key file from microSD</strong>. Check the balance and the first receive address match what you expect.</p>
+        <p>On the Krux, choose <strong>Extended Public Key</strong>, then <strong>ZPUB - QR Code</strong> (YPUB for Nested Segwit, XPUB for Taproot or Legacy). In Crossbill, choose <strong>Scan the Krux's key</strong> and hold the code up to the camera. Or save the key to microSD and choose <strong>Open the key file from microSD</strong>. Check the balance and the first receive address match what you expect.</p>
       </li>
       <li>
         <h3>Try a small send</h3>
         <p>Build a send for a small amount and sign it on your Krux, as shown below.</p>
       </li>
     </ol>
-    <p class="after"><strong>Lightning, if you run Lightning Fork:</strong> in its dashboard, open <strong>Mobile app</strong>, then <strong>Pair a phone</strong>. In Crossbill, open <strong>Settings</strong>, <strong>Node and Lightning</strong>, <strong>Lightning</strong>, and choose <strong>Scan</strong>. The code works once, for five minutes. Payments stay off until you run <strong>Turn On Lightning Payments</strong> on Crossbill in StartOS.</p>
+    <p class="after"><strong>After that:</strong> Lightning, Swap on DEX and Mining are optional, and each pairs from inside Crossbill. See <a href="#addons">Add-ons</a>.</p>
   </div>
 </section>
 
@@ -237,10 +260,60 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
   </div>
 </section>
 
+<section id="addons" aria-labelledby="addons-title">
+  <div class="wrap">
+    <h2 id="addons-title">Add-ons</h2>
+    <p>Each one is optional, pairs with a service you run yourself, and is set up from inside Crossbill. Nothing can pay or spend until you turn that on with an action on Crossbill in StartOS.</p>
+
+    <div class="addon" id="lightning">
+      <h3>Lightning, through Lightning Fork</h3>
+      <p>Balances, activity and invoices from your own Lightning Fork node, and payments once you turn them on.</p>
+      <p><strong>You need:</strong> <a href="https://github.com/paulscode/lightning-fork">Lightning Fork</a>. When it runs on the same server, Crossbill reaches it through StartOS.</p>
+      <ol class="howto">
+        <li>In Lightning Fork's dashboard, open <strong>Mobile app</strong>, then <strong>Pair a phone</strong>.</li>
+        <li>In Crossbill, open <strong>Settings</strong>, <strong>Node and Lightning</strong>, then <strong>Lightning</strong>, and choose <strong>Scan</strong>. With the dashboard on the same computer, choose <strong>Open a picture of the code</strong> and open a screenshot of it. The code works once, for five minutes.</li>
+      </ol>
+      <p class="after"><strong>Payments are off at first.</strong> Crossbill shows balances and activity and makes invoices, but refuses every payment until you run <strong>Turn On Lightning Payments</strong> on Crossbill in StartOS. Once it is on, anyone who can sign in to Crossbill can pay.</p>
+      <p>To cut Crossbill off, remove the pairing named <strong>Crossbill on StartOS</strong> in Lightning Fork's dashboard.</p>
+    </div>
+
+    <div class="addon" id="swap">
+      <h3>Swap on DEX, through BasicSwap</h3>
+      <p>A button on the Market tab opens your own BasicSwap without leaving Crossbill. Buy XBT with <strong>Smart Buy</strong> or from the <strong>Offer Order Book</strong>, post offers of your own, follow each swap in Activity, and move coins in and out of BasicSwap's wallets. BasicSwap holds the coins and runs every swap. Crossbill shows them and tells BasicSwap what to do.</p>
+      <p><strong>You need two things on your server:</strong></p>
+      <ul class="needs">
+        <li><a href="https://github.com/connorslab/basicswap-startos">BasicSwap for StartOS</a> from Connor's Lab, installed from the Paperclip registry:
+          <div class="copy-box"><code id="reg-paperclip">https://start9.paperclip-xbt.xyz</code><button type="button" class="copy" data-copy="reg-paperclip" hidden>Copy</button></div></li>
+        <li>The <strong>Tor</strong> service, from the Marketplace. Crossbill reaches BasicSwap only at its Tor address, even when both run on the same server.</li>
+      </ul>
+      <ol class="howto">
+        <li>In StartOS, open <strong>BasicSwap</strong>, then <strong>Interfaces</strong>, and copy the <strong>Tor</strong> address, the one ending in <code>.onion</code>. If there isn't one, add a Tor address to the interface first.</li>
+        <li>Open BasicSwap's <strong>Actions</strong> and run <strong>Show website password</strong>.</li>
+        <li>In Crossbill, open the <strong>Market</strong> tab and choose <strong>Swap on DEX</strong>, then <strong>Pair BasicSwap</strong>.</li>
+        <li>Paste the address, type the password and choose <strong>Connect</strong>. The first time can take a minute.</li>
+      </ol>
+      <p class="after"><strong>Spending is off at first.</strong> Swap on DEX shows the order book, your swaps, your own offers and BasicSwap's wallets with their deposit addresses, and plans a Smart Buy. It refuses every bid, new offer, accepted bid and withdrawal until you run <strong>Turn On Swap Spending</strong> on Crossbill in StartOS. BasicSwap's website password can do everything on your BasicSwap, so once spending is on, anyone who can sign in to Crossbill can trade with and withdraw from every wallet in it.</p>
+      <p>To cut Crossbill off, run <strong>Rotate website password</strong> on BasicSwap, or choose <strong>Unpair from this BasicSwap</strong> in Crossbill's <strong>Settings</strong>, <strong>Swap on DEX</strong>. BasicSwap keeps no list of paired apps.</p>
+    </div>
+
+    <div class="addon" id="mining">
+      <h3>Mining, through the Crossbill Mining Dashboard</h3>
+      <p>The Mining tab shows your Goldshell box miners on BLAKE2b: total hashrate, how many are mining, the hottest chip, and each miner's hashrate, shares, temperatures, fans, uptime and pool. Tap a miner to stop it or resume it.</p>
+      <p><strong>You need:</strong> the <a href="https://github.com/crossbill-wallet/kdbox-dashboard-startos">Crossbill Mining Dashboard</a>, 0.2.0 or later, from the <strong>Finchly6819</strong> registry that Crossbill comes from, with your miners added in it. It works with a converted Goldshell KD Box, or a Goldshell on stock firmware in its blake2b(SC) mode. Its Instructions tab in StartOS has the details.</p>
+      <ol class="howto">
+        <li>In the dashboard's Web UI, choose <strong>Pair Crossbill</strong> at the top.</li>
+        <li>In Crossbill, open the <strong>Mining</strong> tab and choose <strong>Pair with your dashboard</strong>, then <strong>Scan</strong>. With the dashboard on the same computer, choose <strong>Open a picture of the code</strong> and open a screenshot of it, or <strong>Paste</strong> after the dashboard's <strong>Copy</strong>. The code works once, for ten minutes.</li>
+      </ol>
+      <p>To cut Crossbill off, remove the pairing named <strong>Crossbill on StartOS</strong> in the dashboard. Crossbill's own Instructions tab still calls this service the KD Box Dashboard. It is the same one.</p>
+      <p><strong>Mined rewards.</strong> Coinbase rewards that are still maturing, such as a solo-mining payout to a Crossbill address, have their own <strong>Mined</strong> list on the Wallet tab, with how long each has left. A reward mined at block 979919 or later needs 25920 confirmations, about 180 days, before it can be spent.</p>
+    </div>
+  </div>
+</section>
+
 <section id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <h2 id="compare-title">StartOS or iPhone?</h2>
-    <p>Both share the same screens and the same <code>cormorant</code> wallet on your node, so you can use both.</p>
+    <p>Both share the same screens and the same <code>cormorant</code> wallet on your node, so you can use both. Each one pairs with Lightning Fork, BasicSwap and the Crossbill Mining Dashboard on its own.</p>
     <table class="compare">
       <caption class="visually-hidden">Crossbill on StartOS compared with the Crossbill iPhone app</caption>
       <thead>
@@ -273,6 +346,16 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
           <td data-label="iPhone app">Through your Lightning Fork node. Every payment needs Face ID (or the app PIN) and the two-factor code when it's on.</td>
         </tr>
         <tr>
+          <th scope="row">Swap on DEX</th>
+          <td data-label="Crossbill on StartOS">Through your BasicSwap's Tor address, using the Tor service on your server. Bids, offers, accepted bids and withdrawals once you turn them on with a StartOS action.</td>
+          <td data-label="iPhone app">Through your BasicSwap's Tor address, from anywhere. Every bid, offer, accepted bid and withdrawal needs Face ID (or the app PIN) and the two-factor code when it's on.</td>
+        </tr>
+        <tr>
+          <th scope="row">Mining</th>
+          <td data-label="Crossbill on StartOS">Reaches the Crossbill Mining Dashboard through StartOS when both are on the same server.</td>
+          <td data-label="iPhone app">Reaches the dashboard's onion address through Tor, from anywhere.</td>
+        </tr>
+        <tr>
           <th scope="row">Camera scanning</th>
           <td data-label="Crossbill on StartOS">The camera of the device the page is open on, on an <code>https://</code> or onion address. You can also open a picture of a code or paste its text.</td>
           <td data-label="iPhone app">The iPhone's camera.</td>
@@ -280,7 +363,7 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
         <tr>
           <th scope="row">Getting it</th>
           <td data-label="Crossbill on StartOS">From the Finchly6819 registry, as above.</td>
-          <td data-label="iPhone app">In testing: TestFlight by invitation, or sideload a release build (see <a href="https://github.com/crossbill-wallet/crossbill/blob/main/TESTERS.md">TESTERS.md</a>). Not on the App Store. To ask for a TestFlight invitation, email <a href="mailto:finchly6819@crossbillwallet.com">finchly6819@crossbillwallet.com</a>.</td>
+          <td data-label="iPhone app">In testing, and not on the App Store. Each <a href="https://github.com/crossbill-wallet/crossbill/releases">release</a> has an unsigned <code>.ipa</code> file that you sign and install yourself. <a href="https://github.com/crossbill-wallet/crossbill/blob/main/TESTERS.md">TESTERS.md</a> explains how.</td>
         </tr>
       </tbody>
     </table>
@@ -298,13 +381,15 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
       <dd>Use it at your own risk, under the Apache 2.0 terms. Start with a small amount.</dd>
 
       <dt>Two-factor on the server</dt>
-      <dd>You can turn two-factor on in Crossbill's Settings, and it asks for the code before sends. On the server the page checks the code, and anyone signed in can read its key. It guards against a slip, not against someone who has the password. Guard the password itself. Once Lightning payments are on, anyone who can sign in can pay.</dd>
+      <dd>You can turn two-factor on in Crossbill's Settings, and it asks for the code before sends. On the server the page checks the code, and anyone signed in can read its key. It guards against a slip, not against someone who has the password. Guard the password itself.</dd>
+      <dt>The password and spending</dt>
+      <dd>Lightning payments and Swap spending are both off until you run their actions on Crossbill in StartOS, and each action turns its switch off again. With Lightning payments on, anyone who can sign in can pay. With Swap spending on, anyone who can sign in can trade with and withdraw from every wallet in your BasicSwap.</dd>
 
       <dt>The XBT price</dt>
-      <dd>The only outside service the server contacts is Neoxa Exchange's public API, for the live XBT price, through Tor when Tor is installed on your server and the page asks for it. Everything else goes to your own nodes.</dd>
+      <dd>The only outside service the server contacts is <a href="https://xbt.live/">xbt.live</a>'s public API, for the XBT price in US dollars, through Tor when Tor is installed on your server and the page asks for it. Everything else goes to your own node and the services you paired.</dd>
 
       <dt>Backups</dt>
-      <dd>A StartOS backup of Crossbill brings back the password, two-factor, the Lightning Fork pairing, and every wallet's public data, labels and contacts. The node's <code>cormorant</code> wallet is Bitcoin's data, not Crossbill's, so it is in Bitcoin's backup instead. A restored Lightning pairing works only while Lightning Fork still lists it.</dd>
+      <dd>A StartOS backup of Crossbill brings back the password, two-factor, the Lightning Fork pairing, the Swap on DEX pairing with BasicSwap's website password, both spending settings, and every wallet's public data, labels and contacts. The node's <code>cormorant</code> wallet is Bitcoin's data, not Crossbill's, so it is in Bitcoin's backup instead. A restored Lightning pairing works only while Lightning Fork still lists it.</dd>
 
       <dt>Current limits</dt>
       <dd>
@@ -313,6 +398,7 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
           <li>Mainnet only.</li>
           <li>Paperclip's Krux is the only hardware wallet.</li>
           <li>Untested on a pruned node.</li>
+          <li>Swap on DEX needs the Tor service, even when BasicSwap is on the same server.</li>
           <li>No notifications or widgets. Those are part of the iPhone app.</li>
         </ul>
       </dd>
@@ -331,16 +417,19 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
           <li><a href="https://github.com/crossbill-wallet/crossbill-startos">crossbill-startos</a>: the StartOS package</li>
           <li><a href="https://github.com/crossbill-wallet/crossbill/blob/main/docs/server.md">Crossbill on StartOS</a>: how the browser version differs from the iPhone app</li>
           <li><a href="https://github.com/crossbill-wallet/crossbill-startos/blob/master/instructions.md">Instructions</a>: the same text as the Instructions tab in StartOS</li>
+          <li><a href="https://github.com/crossbill-wallet/crossbill/blob/main/CHANGELOG.md">Changes</a>: what each release added</li>
+          <li><a href="https://github.com/crossbill-wallet/kdbox-dashboard-startos">kdbox-dashboard-startos</a>: the Crossbill Mining Dashboard's StartOS package</li>
         </ul>
       </div>
       <div>
         <h3>Report a problem</h3>
         <ul class="links">
           <li><a href="https://github.com/crossbill-wallet/crossbill-startos/issues">StartOS package issues</a>: installing, actions and backups</li>
-          <li><a href="https://github.com/crossbill-wallet/crossbill/issues">Wallet issues</a>: the wallet itself</li>
+          <li><a href="https://github.com/crossbill-wallet/crossbill/issues">Wallet issues</a>: the wallet itself, Swap on DEX and the Mining tab included</li>
+          <li><a href="https://github.com/crossbill-wallet/kdbox-dashboard-startos/issues">Mining Dashboard issues</a>: the dashboard and its miners</li>
           <li>Security problems go privately, not in an issue: open the <a href="https://github.com/crossbill-wallet/crossbill/security">Security tab</a> and choose <strong>Report a vulnerability</strong>. See <a href="https://github.com/crossbill-wallet/crossbill/blob/main/SECURITY.md">SECURITY.md</a>.</li>
         </ul>
-        <p class="fine">Never post seed words, passwords, node addresses or screenshots that show them.</p>
+        <p class="fine">Never post seed words, passwords, node or onion addresses, or screenshots that show them.</p>
       </div>
     </div>
   </div>
@@ -352,7 +441,7 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
   <div class="wrap">
     <p>Crossbill Wallet, maintained by <a href="https://github.com/crossbill-wallet">Finchly6819</a>.</p>
     <p>Open source under the <a href="https://github.com/crossbill-wallet/crossbill/blob/main/LICENSE">Apache License 2.0</a>.</p>
-    <p>Crossbill is independent: not affiliated with or endorsed by Start9, Shrike, Sparrow, Bitcoin Knots, Lightning Fork, Paperclip or Connor's Lab.</p>
+    <p>Crossbill is independent: not affiliated with or endorsed by Start9, Shrike, Sparrow, Bitcoin Knots, Lightning Fork, BasicSwap, Paperclip, Connor's Lab, xbt.live or Goldshell.</p>
   </div>
 </footer>
 

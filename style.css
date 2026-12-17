@@ -178,6 +178,16 @@ main > section:last-child { border-bottom: 0; }
 .reg-icon figcaption { font-size: 0.8rem; color: var(--muted); }
 .after { background: var(--surface); border-left: 4px solid var(--accent); padding: 0.9rem 1rem; border-radius: 0 8px 8px 0; }
 
+/* Add-ons */
+.addon { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.75rem; }
+.addon h3 { font-size: 1.25rem; }
+.addon .after { margin-top: 1rem; }
+.needs { padding-left: 1.2rem; margin: 0 0 1rem; }
+.needs li { margin-bottom: 0.5rem; }
+.howto { padding-left: 1.4rem; margin: 0 0 1rem; }
+.howto li { margin-bottom: 0.6rem; padding-left: 0.2rem; }
+.howto li::marker { font-weight: 700; color: var(--accent); }
+
 /* Comparison table */
 .compare { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
 .compare th, .compare td { text-align: left; vertical-align: top; padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--line); }
@@ -220,5 +230,5 @@ main > section:last-child { border-bottom: 0; }
 }
 
 @media (max-width: 40rem) {
-  .copy-box code { flex-basis: 100%; font-size: 0.88rem; }
+  .copy-box code { flex-basis: 100%; font-size: 0.8rem; }
 }

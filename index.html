@@ -11,9 +11,6 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<!-- IMAGE PLACEHOLDER (optional): remove the comment markers once og-image.png (1200 x 630) is in the repository.
-<meta property="og:image" content="https://crossbillwallet.com/og-image.png">
--->
 <meta property="og:title" content="Crossbill Wallet">
 <meta property="og:description" content="A watch-only XBT wallet on your own StartOS server, with every send signed on a Krux.">
 <meta property="og:url" content="https://crossbillwallet.com/">
@@ -142,7 +139,7 @@
       <li><strong>StartOS 0.4.0 or later.</strong> 0.4.3 is recommended.</li>
       <li><strong>Bitcoin Knots 29.4.1 or later, on the BLAKE2b chain,</strong> installed from this registry:
         <div class="copy-box"><code id="reg-knots">https://start9.mempool.guide</code><button type="button" class="copy" data-copy="reg-knots" hidden>Copy</button></div>
-        Not the pre-RDTS Knots flavor and not Bitcoin Core: those follow the SHA-256 chain, and StartOS can't check the flavor for Crossbill. On the wrong chain Crossbill still connects, but it shows <strong>Not replay protected</strong> and refuses to send from a Krux.</li>
+        That registry has its own signing key to trust first, in the same way as Crossbill's in <a href="#install">step 2</a> below. Its owners publish it on GitHub. Not the pre-RDTS Knots flavor and not Bitcoin Core: those follow the SHA-256 chain, and StartOS can't check the flavor for Crossbill. On the wrong chain Crossbill still connects, but it shows <strong>Not replay protected</strong> and refuses to send from a Krux.</li>
       <li><strong>A Krux with Paperclip's firmware.</strong> Paperclip's <a href="https://shop.paperclip-xbt.xyz/product/k210-krux-hardware-wallet/">K210 Krux Hardware Wallet</a> with <a href="https://github.com/connorslab/krux-blake2b">Paperclip's BLAKE2b firmware</a>. Standard Krux firmware refuses unified signatures.</li>
       <li><strong>Optional:</strong> Lightning Fork, BasicSwap or the Crossbill Mining Dashboard. Each has a short guide under <a href="#addons">Add-ons</a>, with what it needs.</li>
     </ul>
@@ -155,11 +152,11 @@
     <ol class="steps">
       <li>
         <h3>Install Bitcoin Knots first</h3>
-        <p>Install Bitcoin Knots from the registry above and start it. Crossbill needs it running, with its health check passing.</p>
+        <p>Install the latest Bitcoin Knots from the registry above, start it, and let it sync fully with the blockchain. Crossbill needs a running, fully synced node to work completely.</p>
       </li>
       <li>
         <h3>Trust the signing key</h3>
-        <p>In StartOS, open <strong>System</strong>, go to the trusted keys section, and add this public key. It is the key Crossbill's packages are signed with, and StartOS needs it before the first download of Crossbill from this registry.</p>
+        <p>In StartOS, open <strong>System</strong>, go to the trusted keys section, choose <strong>+ Add key</strong>, and paste this public key. It is the key Crossbill's packages are signed with, and StartOS needs it before the first download of Crossbill from this registry.</p>
         <div class="copy-box"><code class="key" id="key-crossbill">-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
 -----END PUBLIC KEY-----</code><button type="button" class="copy" data-copy="key-crossbill" hidden>Copy</button></div>
@@ -283,7 +280,8 @@ MCowBQYDK2VwAyEAs0cCaqGGwdxGgyjqeJt6uiGLvYXuyJZoAbp/9ywFgSQ=
       <p><strong>You need two things on your server:</strong></p>
       <ul class="needs">
         <li><a href="https://github.com/connorslab/basicswap-startos">BasicSwap for StartOS</a> from Connor's Lab, installed from the Paperclip registry:
-          <div class="copy-box"><code id="reg-paperclip">https://start9.paperclip-xbt.xyz</code><button type="button" class="copy" data-copy="reg-paperclip" hidden>Copy</button></div></li>
+          <div class="copy-box"><code id="reg-paperclip">https://start9.paperclip-xbt.xyz</code><button type="button" class="copy" data-copy="reg-paperclip" hidden>Copy</button></div>
+          That registry has its own signing key to trust first. Its owners publish it on GitHub.</li>
         <li>The <strong>Tor</strong> service, from the Marketplace. Crossbill reaches BasicSwap only at its Tor address, even when both run on the same server.</li>
       </ul>
       <ol class="howto">
